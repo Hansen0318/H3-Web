@@ -1,7 +1,7 @@
 import { buildJob, createHandoff, panelDefaults, panelMode, shopeePreset } from '../H3_Shared/video.mjs';
 
 const get = id => document.getElementById(id);
-const inputs = [...document.querySelectorAll('input, select, textarea')].filter(input => input.id !== 'output');
+const inputs = [...document.querySelectorAll('input, select, textarea')].filter(input => !['output', 'colabCommand'].includes(input.id));
 const queue = [];
 const values = () => Object.fromEntries(inputs.map(input => [input.id, input.value]));
 const selectedFiles = () => Object.fromEntries(inputs.filter(input => input.type === 'file').map(input => [input.id, input.files]));
@@ -119,16 +119,37 @@ get('prepare').addEventListener('click', () => report(() => {
   get('output').focus();
   get('status').textContent = '已整理送件指令，可複製到 Codex。';
 }));
-get('copy').addEventListener('click', async () => {
-  const output = get('output');
+async function copyText(input, status, success) {
   try {
-    await navigator.clipboard.writeText(output.value);
-    get('status').textContent = '已複製送件指令。';
+    await navigator.clipboard.writeText(input.value);
+    status.textContent = success;
   } catch {
-    output.focus();
-    output.select();
-    get('status').textContent = '已選取指令，請使用手機的「複製」。';
+    input.focus();
+    input.select();
+    status.textContent = '已選取指令，請使用手機的「複製」。';
   }
-});
+}
+
+get('copy').addEventListener('click', () => copyText(get('output'), get('status'), '已複製送件指令。'));
+
+function showColabQuery(lines) {
+  const command = get('colabCommand');
+  command.value = ['在已配置的 H3 Codex Cloud 環境中執行以下唯讀查詢。', ...lines,
+    '只查詢狀態。不要開啟、停止或修改任何工作階段。若工具未授權或查詢失敗，回報無法確認。'].join('\n');
+  get('colabQuery').hidden = false;
+  get('colabQueryStatus').textContent = '查詢指令已備妥，實際狀態請看 Codex 回覆。';
+  command.focus();
+}
+
+get('usage').addEventListener('click', () => showColabQuery([
+  '用已授權的 Colab CLI 執行 colab usage。',
+  '回報目前剩餘 CU 和查詢時間。',
+]));
+get('verifySessions').addEventListener('click', () => showColabQuery([
+  '用已授權的 Colab CLI 執行 colab sessions，回報帳號是否仍有作用中的 GPU 工作階段。',
+  '只有讀到目標任務的關閉證據，或已知其工作階段識別碼且成功查到該工作階段已不在清單，才回報「本次 GPU 已關閉」。否則標明本次任務仍待確認。',
+]));
+get('copyColabCommand').addEventListener('click', () =>
+  copyText(get('colabCommand'), get('colabQueryStatus'), '已複製查詢指令。'));
 
 applyPreset(panelDefaults, true);
