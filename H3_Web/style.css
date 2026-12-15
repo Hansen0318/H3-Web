@@ -1,0 +1,11 @@
+
+:root{color-scheme:dark;font:15px system-ui,"Microsoft JhengHei",sans-serif}body{background:#111721;color:#f4f7fa;margin:0;padding:8px 10px;max-width:none;min-height:100vh;box-sizing:border-box}h1{margin:0 0 5px;font-size:25px}p,small,.muted{color:#a8b8c9}.card{background:#1d2737;border:1px solid #36445a;border-radius:10px;padding:12px;width:100%;box-sizing:border-box}.notice{border-left:4px solid #d9af43;background:#302b21;padding:9px 12px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.group{border:1px solid #37465d;border-radius:10px;padding:12px;margin:10px 0}.group h3{margin:0 0 10px;font-size:17px}label{display:block;font-weight:600;margin:9px 0 5px}input,select,textarea,button{font:inherit;box-sizing:border-box}input[type=text],input[type=number],select,textarea{width:100%;background:#101827;color:#eef4fb;border:1px solid #586b84;border-radius:8px;padding:10px}textarea{min-height:165px;resize:vertical}input[type=file]{max-width:100%}input[type=checkbox]{width:auto}button{border:0;border-radius:8px;background:#354763;color:white;padding:11px 15px;cursor:pointer}button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}.danger{background:#ad3d3d}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}pre{white-space:pre-wrap;word-break:break-word;background:#0d1420;border:1px solid #344056;padding:14px;border-radius:10px;max-height:360px;overflow:auto;min-height:68px}#jobsList .item{padding:9px;border-bottom:1px solid #40506a}.tag{font-size:12px;color:#c8d5eb}.hidden{display:none!important}a{color:#9dc7ff}.muted{font-size:13px}@media(max-width:760px){body{padding:6px}.grid{grid-template-columns:1fr}.card{padding:10px}.group{padding:10px}}
+.clear-file{margin-left:6px;padding:5px 9px;font-size:13px}
+
+.card { max-width: 68rem; margin: auto; }
+button, select { min-height: 44px; }
+input, select, textarea { font-size: 16px; }
+.jobrefs { min-height: 65px; }
+.actions { align-items: center; }
+input[type=file] { min-height: 36px; }
+:focus-visible { outline: 2px solid #9dc7ff; outline-offset: 3px; }
